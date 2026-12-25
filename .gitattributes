@@ -3,3 +3,6 @@
 *.pdf binary
 *.png binary
 *.jpg binary
+# Ferramentas não contam como linguagem do repositório
+*.mjs linguist-vendored
+*.html linguist-vendored
