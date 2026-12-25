@@ -3,14 +3,14 @@
 # Como funciona
 
 ```mermaid
+%%{init: {"flowchart": {"rankSpacing": 26, "nodeSpacing": 36, "padding": 12}}}%%
 flowchart TD
-  A("Você chama no direct<br>e conta o defeito") --> B("Combina como trazer<br>o aparelho")
-  B --> C("Na entrada, estado e acessórios<br>são conferidos com você")
-  C --> D("Diagnóstico e orçamento,<br>sem custo")
-  D --> E{"Você aprova?"}
-  E -->|Sim| F("Conserto e testes")
-  E -->|Não| G("Retira o aparelho e não<br>paga pelo diagnóstico")
-  F --> H("A gente avisa<br>e você retira")
+  A(Conte o defeito) --> B(Traga o aparelho)
+  B --> C(Orçamento grátis)
+  C --> D{Aprova?}
+  D -->|Sim| E(Conserto e testes)
+  D -->|Não| F(Retire sem pagar)
+  E --> G(Teste junto e retire)
 ```
 
 ## 1. Conte o defeito
