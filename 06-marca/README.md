@@ -65,4 +65,4 @@ Em vídeo vertical de 1080 x 1920: 205 pixels de largura, a 84 da esquerda e 262
 
 <img src="icones/placa-mae.svg" width="52" alt="Placa-mãe"> &nbsp; <img src="icones/notebook.svg" width="52" alt="Notebook"> &nbsp; <img src="icones/placa-de-video.svg" width="52" alt="Placa de vídeo"> &nbsp; <img src="icones/curto-e-calor.svg" width="52" alt="Curto e superaquecimento"> &nbsp; <img src="icones/montagem-de-pc.svg" width="52" alt="Montagem de PC"> &nbsp; <img src="icones/manutencao-preventiva.svg" width="52" alt="Manutenção preventiva">
 
-Um para cada serviço, na pasta [icones](icones). Funcionam em fundo claro e escuro.
+Um para cada serviço, na pasta [icones](https://github.com/2E-Tech/documentacao/tree/main/06-marca/icones). Funcionam em fundo claro e escuro.

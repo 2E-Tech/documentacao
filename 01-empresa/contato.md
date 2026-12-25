@@ -8,13 +8,4 @@
 | **Cidade** | Goiânia, GO |
 | **Horário** | Sem horário fixo. Pode chamar a qualquer hora |
 
-A entrega do aparelho é combinada pelo direct.
-
-## Quando um contato mudar
-
-Esta página é a referência. Atualize aqui primeiro e depois nestes lugares:
-
-- [Página inicial da organização](https://github.com/2E-Tech/.github/blob/main/profile/README.md)
-- [Página de ajuda](https://github.com/2E-Tech/.github/blob/main/SUPPORT.md)
-- [Página dos vídeos](https://github.com/2E-Tech/videos/blob/main/index.html)
-- Cabeçalho dos [modelos para imprimir](../05-modelos/README.md)
+A entrega do aparelho é combinada pelo direct. Antes de chamar, veja [como funciona](../02-cliente/como-funciona.md) e [o que trazer](../02-cliente/antes-de-trazer.md).

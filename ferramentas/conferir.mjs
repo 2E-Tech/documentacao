@@ -1,4 +1,4 @@
-// Confere a documentação antes de publicar: links, âncoras, arquivos soltos e CPF.
+// Confere a documentação antes de publicar: links, âncoras, arquivos soltos, menu do site e CPF.
 // Uso: node ferramentas/conferir.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -43,7 +43,9 @@ for (const pagina of paginas) {
   const texto = ler(pagina);
   if (pagina !== 'README.md' && !texto.startsWith('[←')) erro(pagina, 'falta o link de voltar na primeira linha');
   if (/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/.test(texto)) erro(pagina, 'tem um CPF escrito; dado de cliente não entra aqui');
+  if (/\{[{%]/.test(texto)) erro(pagina, 'tem {{ ou {%, que o site entende como comando');
   const limpo = semCodigo(texto);
+  for (const [, alvo] of limpo.matchAll(/href="([^":]+\.md[^"]*)"/g)) erro(pagina, `use [texto](${alvo}) em vez de href; assim o link abre também no site`);
   const alvos = [...limpo.matchAll(/\]\(([^)\s]+)\)/g), ...limpo.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
   for (const alvo of alvos) {
     links++;
@@ -51,13 +53,21 @@ for (const pagina of paginas) {
     const [caminho, ancora] = decodeURIComponent(alvo).split('#');
     const destino = caminho ? path.posix.normalize(path.posix.join(path.posix.dirname(pagina), caminho)).replace(/\/$/, '') : pagina;
     if (!arquivos.has(destino) && !pastas.has(destino)) { erro(pagina, `link quebrado: ${alvo}`); continue; }
+    if (pastas.has(destino) && !arquivos.has(path.posix.join(destino, 'README.md'))) erro(pagina, `a pasta ${alvo} não tem README.md, então o link não abre no site`);
     if (ancora && destino.endsWith('.md') && !ancoras(ler(destino)).has(ancora)) erro(pagina, `título não existe: ${alvo}`);
     if (destino !== pagina) usados.set(destino, [...(usados.get(destino) ?? []), pagina]);
   }
 }
 
+// O menu do site sai da lista que fica entre estes dois títulos do README.md.
+const [, lista = ''] = ler('README.md').match(/^## Tudo o que tem aqui$([\s\S]*?)^## Outros repositórios$/m) ?? [];
+if (!lista) erro('README.md', 'faltam os títulos "Tudo o que tem aqui" e "Outros repositórios", de onde sai o menu do site');
+else for (const pagina of paginas) {
+  if (/^\d\d-/.test(pagina) && !lista.includes(`](${pagina})`)) erro(pagina, 'não está na lista "Tudo o que tem aqui" do README.md, então não aparece no menu do site');
+}
+
 // Página ou arquivo que ninguém aponta está perdido, ou foi parar aqui por engano.
-const deServico = (a) => /^(README\.md|LICENSE|\.git.*|ferramentas\/.*)$/.test(a);
+const deServico = (a) => /^(README\.md|LICENSE|404\.html|_config\.yml|\.git.*|(ferramentas|site|_layouts)\/.*)$/.test(a);
 for (const a of arquivos) {
   if (deServico(a) || usados.has(a)) continue;
   let pasta = path.posix.dirname(a);

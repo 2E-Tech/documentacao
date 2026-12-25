@@ -6,3 +6,5 @@
 # Ferramentas não contam como linguagem do repositório
 *.mjs linguist-vendored
 *.html linguist-vendored
+*.css linguist-vendored
+*.js linguist-vendored

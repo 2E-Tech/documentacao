@@ -1,0 +1,13 @@
+# Site da documentação: https://2e-tech.github.io/documentacao/
+# O GitHub monta o site sozinho a cada envio, a partir dos arquivos .md.
+# Para mudar um texto, mude o .md. Aqui só ficam os ajustes do site.
+title: 2E Tech
+instagram: https://www.instagram.com/2e_tech/
+cidade: Goiânia, GO
+theme: null
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+optional_front_matter: { remove_originals: true }
+readme_index: { remove_originals: true }
+exclude: [ferramentas, LICENSE]

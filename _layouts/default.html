@@ -1,0 +1,88 @@
+{%- comment -%}
+  Página do site. O título e o resumo saem do próprio texto. O menu sai da lista
+  "Tudo o que tem aqui" do README.md: pôs a página na lista, ela aparece no menu.
+{%- endcomment -%}
+{%- assign texto = content | replace: '<p>[!CAUTION]', '<p class="tipo perigo">Cuidado</p><p>' -%}
+{%- assign texto = texto | replace: '<p>[!WARNING]', '<p class="tipo atencao">Atenção</p><p>' -%}
+{%- assign texto = texto | replace: '<p>[!IMPORTANT]', '<p class="tipo atencao">Importante</p><p>' -%}
+{%- assign texto = texto | replace: '<p>[!TIP]', '<p class="tipo">Dica</p><p>' -%}
+{%- assign texto = texto | replace: '<p>[!NOTE]', '<p class="tipo">Nota</p><p>' -%}
+{%- assign texto = texto | replace: '<table>', '<div class="tabela"><table>' | replace: '</table>', '</table></div>' -%}
+{%- assign titulo = texto | split: '</h1>' | first | split: '>' | last | strip -%}
+{%- assign paragrafos = texto | split: '</h1>' | last | split: '<p>' -%}
+{%- assign resumo = paragrafos[1] | split: '</p>' | first | strip_html | normalize_whitespace | truncatewords: 26 -%}
+{%- if page.url != '/' -%}{%- assign titulo = titulo | append: ' · 2E Tech' -%}{%- endif -%}
+{%- assign versao = site.time | date: '%y%m%d%H%M' -%}
+{%- assign usuario = site.instagram | split: '/' | last -%}
+{%- for p in site.pages -%}
+  {%- if p.path == 'README.md' -%}
+    {%- assign menu = p.content | split: 'Tudo o que tem aqui' | last | split: 'Outros repositórios' | first | split: '<h2' | first | split: '## ' | first | remove_first: '</h2>' | markdownify -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- for n in (1..9) -%}
+  {%- capture numero -%}<strong>{{ n }}. {% endcapture -%}
+  {%- assign menu = menu | replace: numero, '<strong>' -%}
+{%- endfor -%}
+{%- capture link -%}href="{{ page.url | relative_url }}"{%- endcapture -%}
+{%- capture link_atual -%}{{ link }} aria-current="page"{%- endcapture -%}
+{%- assign pasta = page.path | split: '/' | first -%}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ titulo }}</title>
+<meta name="description" content="{{ resumo | escape }}">
+<meta name="theme-color" content="#0d141d">
+<link rel="icon" href="{{ '/site/icone.svg' | relative_url }}" type="image/svg+xml">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="stylesheet" href="{{ '/site/estilo.css' | relative_url }}?v={{ versao }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="2E Tech">
+<meta property="og:title" content="{{ titulo | escape }}">
+<meta property="og:description" content="{{ resumo | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/site/compartilhar.jpg' | absolute_url }}">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="{{ '/site/pagina.js' | relative_url }}?v={{ versao }}"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o texto</a>
+<div class="lado">
+  <a class="logo" href="{{ '/' | relative_url }}">
+    <picture>
+      <source media="(min-width: 1000px)" srcset="{{ '/06-marca/logo/logo-sem-descricao-fundo-escuro.svg' | relative_url }}">
+      <img src="{{ '/06-marca/logo/simbolo-fundo-escuro.svg' | relative_url }}" alt="2E Tech, início">
+    </picture>
+  </a>
+  <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Páginas">
+    {{ menu | replace: link, link_atual }}
+  </nav>
+</div>
+<div class="corpo">
+  <main id="conteudo" class="conteudo{% if page.url == '/' %} inicio{% endif %}" tabindex="-1">
+    {{ texto }}
+  </main>
+  {%- if pasta == 'README.md' or pasta == '01-empresa' or pasta == '02-cliente' %}
+  <section class="chamada">
+    <h2>Está com um aparelho parado?</h2>
+    <p>O orçamento é grátis, mesmo se você decidir não consertar.</p>
+    <a class="botao" href="{{ site.instagram }}">Chamar @{{ usuario }} no direct</a>
+  </section>
+  {%- endif %}
+  <footer>
+    <span>2E Tech, {{ site.cidade }}</span>
+    <a href="https://2e-tech.github.io/videos/">Vídeos</a>
+    <a href="https://github.com/2E-Tech">GitHub</a>
+    {%- if page.url != '/404.html' %}
+    <a href="https://github.com/2E-Tech/documentacao/edit/main/{{ page.path }}">Corrigir esta página</a>
+    {%- endif %}
+  </footer>
+</div>
+</body>
+</html>

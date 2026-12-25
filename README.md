@@ -4,6 +4,8 @@
 
 A 2E Tech conserta placa-mãe, notebook e placa de vídeo e monta computadores em Goiânia. Aqui está como a empresa trabalha, da primeira mensagem até a entrega do aparelho.
 
+**[Leia como site: 2e-tech.github.io/documentacao](https://2e-tech.github.io/documentacao/)**. É o melhor link para o celular e para mandar a um cliente.
+
 ## Por onde começar
 
 | Se você… | Leia |

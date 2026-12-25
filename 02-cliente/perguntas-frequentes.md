@@ -40,7 +40,7 @@ Só com a sua autorização, e sem mostrar nome, foto, senha ou arquivo seu.
 
 ### Os vídeos do Instagram são de consertos de verdade?
 
-Os dois primeiros são animações em 3D, feitas para mostrar como um reparo funciona. Eles estão no repositório [videos](https://github.com/2E-Tech/videos).
+Os dois primeiros são animações em 3D, feitas para mostrar como um reparo funciona. Dá para assistir na [página de vídeos](https://2e-tech.github.io/videos/).
 
 ### Onde fica e que horas atende?
 
