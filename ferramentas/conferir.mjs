@@ -1,4 +1,4 @@
-// Confere a documentação antes de publicar: links, âncoras, arquivos soltos, menu do site e CPF.
+// Confere a documentação antes de publicar: links, âncoras, arquivos soltos, menu do site, contato e CPF.
 // Uso: node ferramentas/conferir.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -37,6 +37,9 @@ function ancoras(texto) {
   return lista;
 }
 
+// O Instagram que vale é o de _config.yml. Trocou lá, a lista abaixo mostra onde ficou o antigo.
+const instagram = (ler('_config.yml').match(/^instagram:\s*(\S+)/m) ?? [])[1];
+
 const usados = new Map(); // arquivo ou pasta -> páginas que apontam para ele
 let links = 0;
 for (const pagina of paginas) {
@@ -44,6 +47,8 @@ for (const pagina of paginas) {
   if (pagina !== 'README.md' && !texto.startsWith('[←')) erro(pagina, 'falta o link de voltar na primeira linha');
   if (/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/.test(texto)) erro(pagina, 'tem um CPF escrito; dado de cliente não entra aqui');
   if (/\{[{%]/.test(texto)) erro(pagina, 'tem {{ ou {%, que o site entende como comando');
+  const antigo = (texto.match(/https:\/\/www\.instagram\.com\/[^)"\s]*/g) ?? []).find((link) => link !== instagram);
+  if (antigo) erro(pagina, `o Instagram é ${antigo}, diferente do de _config.yml`);
   const limpo = semCodigo(texto);
   for (const [, alvo] of limpo.matchAll(/href="([^":]+\.md[^"]*)"/g)) erro(pagina, `use [texto](${alvo}) em vez de href; assim o link abre também no site`);
   const alvos = [...limpo.matchAll(/\]\(([^)\s]+)\)/g), ...limpo.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
